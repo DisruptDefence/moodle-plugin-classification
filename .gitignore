@@ -1,0 +1,11 @@
+# Moodle
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.project
+.settings/
+.idea/
+*.iml
+*.pyc
+__pycache__/

@@ -1,0 +1,59 @@
+/* The classification marking (the look of app-skeleton-kit's ClassificationPill). Colours are inline, from data/kit.json. */
+.lc { display: flex; justify-content: center; left: 0; right: 0; position: fixed; z-index: 2100; pointer-events: none; }
+.lc-top { top: .4rem; }
+.lc-bottom { bottom: .4rem; }
+body:has(nav.navbar.fixed-top) .lc-top { top: 19px; }
+.lc-anchor, .lc-bottom .lc-pill { pointer-events: auto; }
+.lc-anchor { display: inline-flex; max-width: 100%; }
+.lc .lc-pill, .lc-pill { display: inline-block; border-radius: 99rem; padding: .125rem 1.25rem; font-size: 11px; line-height: 1.5;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .2em; text-align: center; box-shadow: 0 0 0 1px rgba(255,255,255,.35);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lc-trigger { appearance: none; border: 0; background: transparent; padding: 0; border-radius: 99rem; cursor: help; }
+.lc-trigger:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.lc-pop { display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: 22rem;
+    max-width: calc(100vw - 1rem); max-height: 70vh; overflow: auto; pointer-events: auto; padding: .75rem; font-size: .8rem;
+    text-align: left; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #1d2125);
+    border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .5rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.lc-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.lc-open .lc-pop, .lc:not(.lc-js) .lc-anchor:focus-within + .lc-pop { display: block; }
+.lc-popmark { text-align: center; margin-bottom: .5rem; }
+.lc-pop dl { margin: 0; }
+.lc-pop dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: .75rem; padding: .25rem 0;
+    border-top: 1px solid var(--bs-border-color, #dee2e6); }
+.lc-pop dt { font-weight: 400; opacity: .75; }
+.lc-pop dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.lc-pop .lc-muted { display: block; opacity: .75; }
+.lc-pop .lc-bad { display: block; font-weight: 700; }
+.lc-space { flex: 1 0 auto; align-self: stretch; }
+
+/* A strip of its own above the top bar: phone width, or a top bar with no room (set by pill.js). */
+body.lc-strip .lc-top { top: 0 !important; min-height: var(--lc-h, 28px); align-items: center; padding: 3px .5rem;
+    background: var(--bs-body-bg, #fff); border-bottom: 1px solid var(--bs-border-color, #dee2e6); }
+body.lc-strip .lc-top .lc-anchor { transform: none !important; }
+body.lc-strip:has(nav.navbar.fixed-top) { padding-top: var(--lc-h, 28px); }
+body.lc-strip nav.navbar.fixed-top { top: var(--lc-h, 28px); }
+body.lc-strip .drawer { margin-top: var(--lc-h, 28px); max-height: calc(100% - var(--lc-h, 28px)); }
+@media (max-width: 767.98px) {
+    body .lc-top, body:has(nav.navbar.fixed-top) .lc-top { top: 0; min-height: var(--lc-h, 28px); align-items: center;
+        padding: 3px .5rem; background: var(--bs-body-bg, #fff); border-bottom: 1px solid var(--bs-border-color, #dee2e6); }
+    body:has(nav.navbar.fixed-top) { padding-top: var(--lc-h, 28px); }
+    body nav.navbar.fixed-top { top: var(--lc-h, 28px); }
+    body .drawer { margin-top: var(--lc-h, 28px); max-height: calc(100% - var(--lc-h, 28px)); }
+    body .lc-pill { letter-spacing: .15em; }
+}
+body:not(:has(nav.navbar.fixed-top)) { padding-top: 2rem; }
+/* Sign-in screen: just the pill, floating on top of the page; no strip, no second pill. */
+html body.pagelayout-login { padding-top: 0 !important; }
+html body.pagelayout-login .lc-top { background: transparent; border: 0; min-height: 0; top: 14px; }
+
+/* Present mode of theme_raptor's lesson slides (a fixed overlay at z-index 2000): the marking stays above it. */
+html body.rp-present .lc-top { top: .35rem !important; background: transparent; border: 0; }
+html body.rp-present .lc-top .lc-anchor { transform: none !important; }
+html body.rp-present .rp-deck { padding-top: 2.4rem; }
+
+@media print {
+    html body .lc-top { position: static !important; background: transparent; border: 0; padding: 0 0 .5rem; }
+    html body .lc-top .lc-anchor { transform: none !important; }
+    html body .lc-bottom, html body .lc-pop, html body .lc-space { display: none !important; }
+    html body, html body:has(nav.navbar.fixed-top), html body.lc-strip { padding-top: 0 !important; }
+}
