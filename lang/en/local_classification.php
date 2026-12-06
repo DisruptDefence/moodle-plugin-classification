@@ -24,3 +24,4 @@
 
 $string['pluginname'] = 'Classification marking';
 $string['privacy:metadata'] = 'The Classification marking plugin does not store any personal data.';
+$string['regionlabel'] = 'Classification marking';
